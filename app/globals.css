@@ -1,0 +1,434 @@
+@layer theme, base, antd, components, utilities;
+
+@import "tailwindcss";
+
+/* =========================================================
+   Design tokens — đề xuất demo, CHƯA phải nhận diện chính thức (Q3)
+   Hệ style (REQUIREMENTS.md mục 5.2):
+   - Nature Distilled: màu kem/be/nâu, chuyển động ease-out chậm, KHÔNG grain
+   - Soft UI Evolution: bóng mềm nhiều lớp, bo góc vừa, tương tác 200–300ms
+   - Accessible & Ethical: tương phản đo sẵn, focus rõ, reduced motion
+   Không dùng mã hex rời rạc trong component: dùng các token dưới.
+   ========================================================= */
+@theme {
+  --color-ivory: #fffcf7;        /* nền chính */
+  --color-cream: #f7f0e6;        /* nền section xen kẽ, card */
+  --color-beige: #eadbc8;        /* khối nhấn, chip đang chọn — chữ trên nền này PHẢI là ink */
+  --color-line: #eadbc8;         /* viền trang trí 1px (không mang nghĩa) */
+  --color-taupe: #b89a7e;        /* chỉ trang trí (2.58:1) — KHÔNG dùng cho chữ / icon mang nghĩa */
+  --color-brown: #7a5a44;        /* tiêu đề phụ, icon, link, viền input (6.08:1 ivory / 5.5:1 cream) */
+  --color-brown-deep: #5c4332;   /* nền nút CTA, footer, chữ nhấn (chữ trắng 9.11:1) */
+  --color-brown-deeper: #4a3628; /* hover của brown-deep */
+  --color-ink: #2f2520;          /* chữ chính (14.59:1 ivory / 11.0:1 beige) */
+  --color-muted: #6e6058;        /* chữ phụ (5.9 ivory / 5.34 cream) — KHÔNG dùng trên beige (4.45) */
+  --color-danger: #a63d28;       /* lỗi form */
+
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+
+  /* Soft UI: bóng mềm nhiều lớp, ánh nâu thay vì đen */
+  --shadow-soft: 0 1px 2px rgb(47 37 32 / 0.04), 0 2px 4px rgb(47 37 32 / 0.03), 0 10px 28px -14px rgb(92 67 50 / 0.2);
+  --shadow-soft-lg: 0 2px 4px rgb(47 37 32 / 0.04), 0 28px 56px -26px rgb(92 67 50 / 0.34);
+  --shadow-soft-inset: inset 0 1px 2px rgb(47 37 32 / 0.06);
+
+  /* Nature Distilled: ease-out tự nhiên */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-card: 16px;
+  --radius-field: 12px;
+  --header-h: 72px;
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+html {
+  /* Màn hình lớn: phóng tỉ lệ toàn site (spacing/typography dùng rem)
+     để bố cục luôn lấp đầy, không có khoảng trống thừa. */
+  font-size: 100%;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (min-width: 1800px) {
+  html { font-size: 112.5%; }
+}
+
+@media (min-width: 2200px) {
+  html { font-size: 125%; }
+}
+
+@media (min-width: 2800px) {
+  html { font-size: 150%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Chặn tràn ngang – dùng clip để không làm hỏng position: sticky */
+html,
+body {
+  overflow-x: clip;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+/* Chống chữ mồ côi ở dòng cuối (kết hợp hàm noOrphan() trong lib/typography.ts) */
+p,
+li,
+figcaption,
+blockquote,
+dd {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+.font-serif {
+  /* Cormorant mặc định dùng số kiểu cổ (old-style) – đổi sang số thẳng cho mã váy, SĐT */
+  font-variant-numeric: lining-nums;
+}
+
+::selection {
+  background: var(--color-beige);
+  color: var(--color-ink);
+}
+
+/* Accessible & Ethical: focus luôn thấy rõ (2px, offset 3px) */
+:focus-visible {
+  outline: 2px solid var(--color-brown-deep);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   Components
+   ========================================================= */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+
+  /* Nút — Soft UI: bóng mềm, phản hồi nhấn (micro-interaction), không glow / pulse */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s var(--ease-soft),
+      color 0.25s var(--ease-soft),
+      border-color 0.25s var(--ease-soft),
+      transform 0.25s var(--ease-soft),
+      box-shadow 0.3s var(--ease-soft);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+  }
+
+  .btn:disabled {
+    cursor: progress;
+    opacity: 0.85;
+  }
+
+  .btn-primary {
+    background: var(--color-brown-deep);
+    color: var(--color-ivory);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--color-brown-deep);
+    color: var(--color-brown-deep);
+    background: transparent;
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background: var(--color-brown-deeper);
+      box-shadow: var(--shadow-soft-lg);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost:hover {
+      background: var(--color-brown-deep);
+      color: var(--color-ivory);
+    }
+  }
+
+  /* Soft UI card */
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-ivory);
+    box-shadow: var(--shadow-soft);
+    transition:
+      transform 0.3s var(--ease-soft),
+      box-shadow 0.3s var(--ease-soft);
+  }
+
+  @media (hover: hover) {
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft-lg);
+    }
+  }
+
+  /* Ô nhập liệu: viền brown 1px (≥ 3:1 trên mọi nền — quy tắc then chốt) */
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-brown);
+    border-radius: var(--radius-field);
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-size: 1rem;
+    box-shadow: var(--shadow-soft-inset);
+    transition:
+      border-color 0.2s var(--ease-soft),
+      box-shadow 0.25s var(--ease-soft);
+  }
+
+  .field::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  .field:hover {
+    border-color: var(--color-brown-deep);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brown-deep);
+    box-shadow: 0 0 0 4px var(--color-beige);
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  /* Chip lọc — Soft UI. Đang chọn = nền beige + chữ ink (quy tắc then chốt) */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem; /* 44px vùng chạm */
+    padding: 0 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-size: 0.82rem;
+    white-space: nowrap;
+    box-shadow: var(--shadow-soft);
+    transition:
+      background-color 0.25s var(--ease-soft),
+      border-color 0.25s var(--ease-soft),
+      box-shadow 0.25s var(--ease-soft),
+      transform 0.1s var(--ease-soft);
+  }
+
+  .chip:hover {
+    border-color: var(--color-brown);
+  }
+
+  .chip:active {
+    transform: scale(0.95);
+  }
+
+  .chip[aria-pressed="true"] {
+    background: var(--color-beige);
+    border-color: var(--color-brown);
+    color: var(--color-ink);
+    font-weight: 500;
+    box-shadow: var(--shadow-soft-inset);
+  }
+}
+
+/* =========================================================
+   Hiệu ứng — Nature Distilled: ease-out chậm, không grain, không parallax
+   ========================================================= */
+
+/* Hero: chạy ngay khi tải (không phụ thuộc JS) */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 1.1s var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.hero-zoom {
+  animation: hero-zoom 1.6s var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Micro-interactions */
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tile-in {
+  animation: tile-in 0.7s var(--ease-soft) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fade-in {
+  animation: fade-in 0.3s var(--ease-soft) both;
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.pop-in {
+  animation: pop-in 0.6s var(--ease-soft) both;
+}
+
+/* Reveal khi cuộn: RevealObserver gắn .is-revealed */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 1.1s var(--ease-soft),
+    transform 1.1s var(--ease-soft);
+}
+
+[data-reveal='left'] {
+  transform: translateX(-48px);
+}
+
+[data-reveal='right'] {
+  transform: translateX(48px);
+}
+
+[data-reveal='up'] {
+  transform: translateY(36px);
+}
+
+[data-reveal='grow-c'] {
+  transform: scaleX(0);
+  transform-origin: center;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal] .reveal-zoom {
+  transform: scale(1.12);
+  transition: transform 1.8s var(--ease-soft);
+}
+
+[data-reveal].is-revealed .reveal-zoom {
+  transform: scale(1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-fade {
+  animation: lightbox-fade 0.3s var(--ease-soft);
+}
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Accessible & Ethical: tắt chuyển động khi người dùng yêu cầu */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal] .reveal-zoom {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-rise,
+  .hero-zoom,
+  .lightbox-fade,
+  .tile-in,
+  .fade-in,
+  .pop-in {
+    animation: none;
+  }
+
+  .btn:active,
+  .chip:active,
+  .card-hover:hover {
+    transform: none;
+  }
+}
