@@ -10,7 +10,8 @@ export function Album() {
         <SectionHeading
           id="album-title"
           title="Album theo concept và địa điểm"
-          lead="Lọc theo phong cách và không gian chụp để xem những khung hình Jolie đã thực hiện."
+          layout="center"
+          className="mb-7 md:mb-9 lg:mb-11"
         />
         <AlbumGallery items={albumItems} />
       </div>

@@ -1,0 +1,9 @@
+<!-- PLACEHOLDER: monogram "J" tạm cho favicon, thay bằng logo thật khi có file gốc (REQUIREMENTS.md Q11). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#5C4332"/>
+  <g fill="none" stroke="#FFFCF7" stroke-linecap="round">
+    <path d="M28 16h16" stroke-width="2.6"/>
+    <path d="M37.5 16.5v23.5c0 6.2-3.8 9.6-8.8 9.6-3.6 0-6.1-1.9-7-4.6" stroke-width="5"/>
+  </g>
+  <circle cx="22.4" cy="44.6" r="3.2" fill="#FFFCF7"/>
+</svg>

@@ -14,15 +14,24 @@ export type Photo = {
 const portrait = (src: string, alt: string): Photo => ({ src, alt, width: 1365, height: 2048 })
 const landscape = (src: string, alt: string): Photo => ({ src, alt, width: 2048, height: 1365 })
 
+/**
+ * Hero dạng trang tạp chí đôi. Ảnh chọn theo tỉ lệ ô để khi cắt vẫn giữ chủ thể:
+ * feature (ô rất dọc) · a (dọc) · b (vuông, cận mặt) · c (ngang) · d (dọc hẹp).
+ */
 export const heroPhotos = {
-  main: portrait(
+  /** Trang trái – tiêu đề gối lên mép trái ảnh nên cần nền sáng phía trái. */
+  feature: portrait('/images/album/han-quoc-studio-05.jpg', 'Cô dâu váy satin cúp ngang khoe nhẫn cưới trong studio'),
+  /** Trang phải, trái trên – cô dâu bán thân. */
+  a: portrait('/images/services/makeup-co-dau.jpg', 'Cô dâu cầm bó hoa trắng, lớp trang điểm tự nhiên'),
+  /** Trang phải, phải trên – ảnh cận mặt cặp đôi (ảnh LCP, preload). */
+  b: portrait(
     '/images/hero/hero-studio-hoa-do.jpg',
     'Cô dâu chú rể chụp ảnh cưới trong studio bên cụm hoa đỏ trầm và hồng pastel',
   ),
-  card: portrait(
-    '/images/hero/hero-rung-thong-voan.jpg',
-    'Cặp đôi đứng dưới lớp voan cưới giữa rừng thông Bảo Lộc',
-  ),
+  /** Trang phải, dưới – ảnh ngang. */
+  c: landscape('/images/services/tron-goi-ngang.jpg', 'Cô dâu chú rể bên bàn tiệc hoa trắng giữa rừng thông Bảo Lộc'),
+  /** Trang phải, góc phải dưới – chú rể cầm hoa. */
+  d: portrait('/images/album/han-quoc-studio-04.jpg', 'Chú rể vest đen cầm bó hoa trắng trên phông xanh nhạt'),
 }
 
 export const bookingPhoto = portrait(
@@ -35,26 +44,10 @@ export const bookingPhoto = portrait(
 /* ------------------------------------------------------------------ */
 
 export const about = {
+  // Gộp USP (mục 1: trọn gói, concept, makeup tự nhiên + tạo dáng, phim trường) vào một đoạn ngắn
+  // để cột chữ cân với cụm ảnh theo bản thiết kế.
   intro:
-    'Áo cưới Jolie là studio cưới tại Bảo Lộc, đồng hành cùng đôi bạn từ chiếc váy đầu tiên đến khung hình cuối cùng. Mỗi buổi chụp được lên concept riêng, ê-kíp chăm chút từ váy cưới, makeup đến góc máy, để album của hai bạn nhẹ nhàng, tự nhiên như chính câu chuyện tình yêu.',
-  usps: [
-    {
-      title: 'Dịch vụ cưới trọn gói',
-      text: 'Váy cưới, makeup, chụp ảnh và quay phim gói gọn ở một nơi, tiết kiệm thời gian cho đôi bạn.',
-    },
-    {
-      title: 'Đa dạng concept',
-      text: 'Phong cách Hàn Quốc, vintage hay hiện đại, gợi ý theo cá tính và câu chuyện riêng của hai bạn.',
-    },
-    {
-      title: 'Makeup tự nhiên, tạo dáng tận tình',
-      text: 'Lớp trang điểm trong trẻo, giữ nét riêng của cô dâu, ê-kíp hướng dẫn tạo dáng suốt buổi chụp.',
-    },
-    {
-      title: 'Không gian chụp linh hoạt',
-      text: 'Từ studio, ngoại cảnh rừng thông Bảo Lộc đến phim trường M10 Bảo Lộc Capital.',
-    },
-  ],
+    'Áo cưới Jolie là studio cưới tại Bảo Lộc, lo trọn gói váy cưới, makeup, chụp ảnh và quay phim ở một nơi. Concept Hàn Quốc, vintage hay hiện đại; makeup tự nhiên, ê-kíp hướng dẫn tạo dáng tận tình; chụp ở studio, ngoại cảnh hoặc phim trường M10 Bảo Lộc Capital.',
 } as const
 
 /* ------------------------------------------------------------------ */
@@ -65,6 +58,8 @@ export type ServiceCard = {
   id: ServiceId
   index: string
   title: string
+  /** Dòng phụ ngắn dưới tên dịch vụ trên thẻ carousel (lấy từ mục 3, không thêm thông tin mới). */
+  tagline: string
   text: string
   photo: Photo
   objectPosition?: string
@@ -76,6 +71,7 @@ export const services: ServiceCard[] = [
     id: 'chup-anh-cuoi',
     index: '01',
     title: 'Chụp ảnh cưới / album',
+    tagline: 'Studio & ngoại cảnh',
     text: 'Chụp trong studio hoặc ngoại cảnh, lên concept riêng và hoàn thiện album cưới chỉn chu cho hai bạn.',
     photo: portrait('/images/services/chup-anh-cuoi.jpg', 'Cặp đôi chụp ảnh cưới ngoại cảnh giữa rừng thông'),
     objectPosition: '50% 55%',
@@ -84,6 +80,7 @@ export const services: ServiceCard[] = [
     id: 'vay-cuoi',
     index: '02',
     title: 'May và thuê váy cưới',
+    tagline: 'May đo · Cho thuê',
     text: 'Nhiều mẫu váy ren, lụa, xoè công chúa để thuê, hoặc may đo theo vóc dáng và mong muốn của cô dâu.',
     photo: portrait('/images/services/vay-cuoi.jpg', 'Cận cảnh thân váy cưới ren cúp ngực và chân váy lụa'),
     objectPosition: '50% 35%',
@@ -92,6 +89,7 @@ export const services: ServiceCard[] = [
     id: 'makeup-co-dau',
     index: '03',
     title: 'Makeup cô dâu',
+    tagline: 'Tự nhiên, tạo dáng',
     text: 'Trang điểm tự nhiên, trong trẻo, tôn nét riêng và giữ lớp makeup bền đẹp suốt ngày cưới.',
     photo: portrait('/images/services/makeup-co-dau.jpg', 'Cô dâu với lớp trang điểm tự nhiên và bó hoa trắng'),
     objectPosition: '50% 22%',
@@ -100,6 +98,7 @@ export const services: ServiceCard[] = [
     id: 'quay-phim-cuoi',
     index: '04',
     title: 'Quay phim cưới',
+    tagline: 'Phim cưới ngày vui',
     text: 'Ghi lại từng khoảnh khắc trong ngày vui bằng thước phim nhẹ nhàng, giàu cảm xúc để xem lại mãi.',
     photo: portrait('/images/services/quay-phim-cuoi.jpg', 'Cặp đôi cười rạng rỡ dưới tán thông, khoảnh khắc cho phim cưới'),
     objectPosition: '50% 40%',
@@ -108,6 +107,7 @@ export const services: ServiceCard[] = [
     id: 'tron-goi',
     index: '05',
     title: 'Dịch vụ cưới trọn gói',
+    tagline: 'Váy · Makeup · Ảnh · Phim',
     text: 'Gói váy cưới, makeup, chụp ảnh và quay phim trong một lịch trình, một ê-kíp đồng hành từ đầu đến cuối.',
     photo: landscape('/images/services/tron-goi-ngang.jpg', 'Cô dâu chú rể bên bàn tiệc hoa trắng giữa rừng thông, một buổi chụp trọn gói'),
     objectPosition: '50% 40%',

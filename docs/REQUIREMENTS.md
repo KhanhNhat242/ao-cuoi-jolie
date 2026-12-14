@@ -118,14 +118,14 @@ Theo yêu cầu dev lead, demo gồm tất cả section trên **một trang `/`*
 |---|---|---|
 | `#trang-chu` | 1. Hero | F1 |
 | `#gioi-thieu` | 2. Giới thiệu & USP | F1 |
-| `#dich-vu` | 3. 5 dịch vụ chính (bento) | F4 |
+| `#dich-vu` | 3. 5 dịch vụ chính (carousel ghim theo cuộn) | F4 |
 | `#album` | 4. Album lọc concept + địa điểm, lightbox | F2 |
 | `#vay-cuoi` | 5. Danh mục váy cưới | F3 |
 | `#dat-lich` | 6. Form đặt lịch tư vấn | F5 |
 | `#lien-he` | 7. Liên hệ & bản đồ | F6 |
 | footer | 8. Footer | — |
 
-Nút "Xem toàn bộ album" mở rộng ngay trong trang thay vì sang `/album`. Nếu sau này tách trang con (`/album`, `/vay-cuoi`, `/dich-vu`, `/lien-he`), cập nhật bảng này trước.
+Nút "Xem thêm" (mỗi lần thêm 9 ảnh) mở rộng ngay trong trang thay vì sang `/album`. Nếu sau này tách trang con (`/album`, `/vay-cuoi`, `/dich-vu`, `/lien-he`), cập nhật bảng này trước.
 Header/footer và nút liên hệ nhanh (F6) dùng chung.
 
 ---
@@ -164,10 +164,10 @@ Hai quy tắc bắt buộc:
 | Style | Áp dụng | Ghi chú |
 |---|---|---|
 | Nature Distilled | Màu, chuyển động chậm ease-out toàn site | Không dùng Terracotta, Warm Clay, grain |
-| Soft UI Evolution | Thẻ, form, chip, lưới váy cưới | Chỉ lấy bóng mềm + bo góc, không dùng bảng màu pastel |
-| Editorial Grid | **Chỉ album** | Lưới bất đối xứng, ảnh lớn, ô tiêu đề serif xen giữa. Váy cưới **không** dùng |
+| Soft UI Evolution | Thẻ, form, chip, lưới váy cưới | Chỉ lấy bóng mềm + bo góc, không dùng bảng màu pastel. Thẻ váy nghiêng 3D theo con trỏ (TiltedCard, React Bits), mặt trước hiện tên váy, bấm để lật xem chi tiết + "Tư vấn váy này"; không nghiêng, lật tức thì khi reduced motion |
+| Editorial Grid | **Chỉ album** | Collage bất đối xứng (lưới 24×24, 9 ảnh/trang, 2 ảnh lớn ở giữa, tiêu đề serif nghiêng ở cột trái, số khung hình góc dưới phải); trang sau lật đối xứng; quá 9 ảnh thì nút "Xem thêm". Mobile: lưới 2 cột, cứ 3 ảnh có 1 ảnh ngang. Tiêu đề căn giữa; một thanh lọc duy nhất 7 tab (Tất cả | Hàn Quốc, Vintage, Hiện đại | Studio, Ngoại cảnh, Phim trường), bật/tắt từng tab, kết hợp được 1 concept + 1 địa điểm; thanh dính (sticky) dưới header khi cuộn trong album. Lightbox khoá cuộn trang. Váy cưới **không** dùng |
 | Hero-Centric | **Chỉ hero** | Ảnh cưới lớn, tên thương hiệu, CTA "Đặt lịch tư vấn". Không glow/pulse CTA |
-| Bento Box Grid | 5 dịch vụ | Đúng thứ tự mục 3; "Dịch vụ cưới trọn gói" là ô rộng hết hàng cuối cùng |
+| Carousel ghim theo cuộn | 5 dịch vụ | Đúng thứ tự mục 3. Thẻ giữa lớn, 2 thẻ mỗi bên thu nhỏ xếp sau. Cuộn trong section thì thẻ trượt phải → trái và kích hoạt dịch vụ kế tiếp; nội dung dịch vụ đang chọn hiện dưới carousel. Bấm thẻ / chấm / mũi tên cũng chuyển được; tắt hiệu ứng khi reduced motion |
 | Micro-interactions | Bộ lọc kép, lightbox (Esc/X/vuốt), "Tư vấn váy này" chọn sẵn form, trạng thái gửi/thành công/lỗi, thanh 4 nút | Thanh liên hệ không che nút gửi |
 | Accessible & Ethical | Nền tảng | Vùng bấm 44×44, label, focus rõ, alt tiếng Việt, reduced motion, tương phản |
 
@@ -229,3 +229,10 @@ Khi có câu trả lời: cập nhật bảng mục 2/5/7, đổi trạng thái 
 | 14/12/2026 | Làm landing page một trang (8 section) theo brief "Editorial Wedding Lookbook"; chốt mục 4.1; thêm Q11, Q12; bỏ 2 ảnh lễ đám ngõ có tên thật của khách | Dev |
 | 14/12/2026 | Chốt bảng màu & hệ style (mục 5.1, 5.2): Nature Distilled, Soft UI, Editorial Grid (album), Hero-Centric, Bento (dịch vụ), micro-interactions. Đề xuất demo, chưa phải nhận diện chính thức (Q3) | Dev |
 | 14/12/2026 | Rà soát "AI slop" toàn trang: bỏ eyebrow lặp tiêu đề, số 01–05, thẻ icon USP, hoạ tiết hero (chữ chìm, huy hiệu xoay, nhành lá, ảnh nghiêng), thẻ nổi "Hoặc gọi ngay"; tiêu đề section dạng split/left; nhãn chữ thường. Nội dung và dữ liệu giữ nguyên | Dev |
+| 14/12/2026 | Làm lại bố cục hero (trang tạp chí đôi: tiêu đề in hoa gối lên ảnh dọc, cụm 4 ảnh xếp lớp) và giới thiệu (2 ảnh xếp lớp, ảnh sau đen trắng; cột chữ giữa hai đường kẻ) theo ảnh mẫu khách gửi, chỉ lấy cấu trúc, không chép chữ/logo mẫu. Thay favicon quả địa cầu bằng monogram "J" tạm (Q11) | Dev |
+| 14/12/2026 | Giới thiệu: giữ màu gốc cho cả 2 ảnh (bỏ đen trắng), thêm hiệu ứng nổi bồng bềnh (`.float-water`, tắt khi reduced motion) theo yêu cầu | Dev |
+| 14/12/2026 | Dịch vụ (F4): thay lưới Bento bằng carousel ghim theo cuộn (5 thẻ, thẻ giữa lớn, nội dung dịch vụ đang chọn hiện bên dưới) theo ảnh mẫu khách gửi; cập nhật mục 4.1 và 5.2 | Dev |
+| 14/12/2026 | Váy cưới (F3): áp hiệu ứng TiltedCard (React Bits, chuyển sang TS, không thêm thư viện) cho 4 thẻ váy, mặt trước hiện tên, bấm lật xem chi tiết; lưới 1 cột ở mobile để mặt sau đủ chỗ. Giới thiệu (F1): rút gọn cột chữ còn tiêu đề + một đoạn (gộp 4 USP vào đoạn) + link, cân với cụm ảnh theo bản thiết kế khách gửi | Dev |
+| 14/12/2026 | Album (F2): làm lại lưới thành collage theo ảnh mẫu khách gửi (9 ảnh/trang, nút "Xem thêm" khi nhiều ảnh); tiêu đề và 2 thanh lọc căn giữa, cùng một hàng; bỏ đoạn dẫn. Lightbox khoá cuộn trang khi mở (áp dụng cho mọi album/bộ sưu tập ảnh về sau) | Dev |
+| 14/12/2026 | Album (F2): gộp 2 thanh lọc thành 1 thanh 6 tab (bỏ tab "Tất cả": bấm lại tab đang chọn để bỏ lọc), vẫn lọc kép concept × địa điểm; thanh dính dưới header trong phạm vi section album | Dev |
+| 14/12/2026 | Album (F2): thêm lại tab "Tất cả" ở đầu thanh lọc (bỏ cả 2 bộ lọc) | Dev |

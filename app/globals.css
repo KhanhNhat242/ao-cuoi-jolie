@@ -386,6 +386,51 @@ h4 {
   transition-delay: var(--reveal-delay, 0ms);
 }
 
+/* Nội dung dịch vụ đang chọn (carousel) hiện lên nhẹ */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.panel-in {
+  animation: panel-in 0.55s var(--ease-soft) both;
+}
+
+/* Ảnh nổi bồng bềnh như trên mặt nước (giới thiệu): nhấp nhô + nghiêng rất nhẹ, chu kỳ dài */
+@keyframes float-water {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(0.15rem, -0.35rem, 0) rotate(-0.5deg);
+  }
+  50% {
+    transform: translate3d(0, -0.65rem, 0) rotate(0.2deg);
+  }
+  75% {
+    transform: translate3d(-0.15rem, -0.3rem, 0) rotate(0.5deg);
+  }
+}
+
+.float-water {
+  animation: float-water 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Ảnh thứ hai lệch nhịp để hai ảnh không trôi cùng lúc */
+.float-water-alt {
+  animation-duration: 9s;
+  animation-delay: -3.5s;
+  animation-direction: reverse;
+}
+
 @keyframes lightbox-fade {
   from {
     opacity: 0;
@@ -419,6 +464,8 @@ h4 {
 
   .hero-rise,
   .hero-zoom,
+  .float-water,
+  .panel-in,
   .lightbox-fade,
   .tile-in,
   .fade-in,

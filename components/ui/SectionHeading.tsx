@@ -9,8 +9,9 @@ type Props = {
   /**
    * - `split`: tiêu đề trái, đoạn dẫn phải (desktop) – kiểu dàn trang tạp chí.
    * - `left`: tiêu đề và đoạn dẫn xếp chồng, căn trái.
+   * - `center`: căn giữa chiều ngang (album — tiêu đề đứng trên thanh lọc căn giữa).
    */
-  layout?: 'split' | 'left'
+  layout?: 'split' | 'left' | 'center'
   children?: ReactNode
   className?: string
 }
@@ -28,9 +29,15 @@ export function SectionHeading({
   className = 'mb-8 md:mb-10 lg:mb-14',
 }: Props) {
   const split = layout === 'split'
+  const wrap =
+    layout === 'split'
+      ? 'lg:grid lg:grid-cols-12 lg:items-end lg:gap-10'
+      : layout === 'center'
+        ? 'mx-auto max-w-[44rem] text-center [&>p]:mx-auto'
+        : 'max-w-[38rem]'
   return (
     <div
-      className={`${split ? 'lg:grid lg:grid-cols-12 lg:items-end lg:gap-10' : 'max-w-[38rem]'} ${className}`}
+      className={`${wrap} ${className}`}
       data-reveal="up"
     >
       <h2
