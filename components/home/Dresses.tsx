@@ -1,28 +1,24 @@
 import { dresses } from '@/data/home'
-import { revealDelay } from '@/lib/reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { DressCard } from './DressCard'
+import { DressesCarousel } from './DressesCarousel'
 
-/** Section 5 — Danh mục váy cưới (F3). Không hiển thị giá (R2). */
+/**
+ * Section 5 — Danh mục váy cưới (F3). Không hiển thị giá (R2).
+ * Phần tương tác (carousel ghim theo cuộn) nằm ở component lá `DressesCarousel`.
+ */
 export function Dresses() {
   return (
-    <section id="vay-cuoi" aria-labelledby="dresses-title" className="bg-ivory py-18 md:py-20 lg:py-28">
-      <div className="container-page">
+    <DressesCarousel
+      dresses={dresses}
+      heading={
         <SectionHeading
           id="dresses-title"
+          layout="center"
           title="Váy cưới may đo và cho thuê"
-          lead="May theo vóc dáng hoặc thuê váy cho ngày cưới và buổi chụp. Bấm vào mẫu bạn thích để xem chi tiết và nhận tư vấn."
+          lead=""
+          className="mb-5 md:mb-8 lg:mb-10 max-md:[&_h2]:text-[1.65rem] max-md:[&_p]:mt-2 max-md:[&_p]:text-[0.85rem]"
         />
-
-        {/* Lưới thẻ đều (không dùng Editorial Grid). Thẻ nghiêng 3D + lật xem chi tiết: DressCard */}
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-4 lg:gap-7">
-          {dresses.map((d, i) => (
-            <li key={d.id} data-reveal="up" style={revealDelay(i * 110)}>
-              <DressCard dress={d} />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+      }
+    />
   )
 }

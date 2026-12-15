@@ -18,6 +18,8 @@ export type BookingValues = {
   weddingDate: string
   service: string
   dress: string
+  /** Ô đồng ý được liên hệ: 'on' khi đã tick, '' khi chưa (giá trị checkbox gửi lên qua FormData). */
+  consent: string
 }
 
 export type BookingErrors = Partial<Record<keyof BookingValues, string>>
@@ -27,7 +29,7 @@ export type BookingState =
   | { status: 'success'; name: string }
   | { status: 'error'; errors: BookingErrors; message?: string }
 
-export const emptyBooking: BookingValues = { name: '', phone: '', weddingDate: '', service: '', dress: '' }
+export const emptyBooking: BookingValues = { name: '', phone: '', weddingDate: '', service: '', dress: '', consent: '' }
 
 /** "0975.392.393" | "+84 975 392 393" → "0975392393" */
 export function normalizePhone(raw: string): string {
@@ -66,6 +68,8 @@ export function validateBooking(v: BookingValues, today: string): BookingErrors 
   else if (!(SERVICE_IDS as readonly string[]).includes(v.service)) errors.service = 'Dịch vụ không hợp lệ.'
 
   if (v.dress.length > 80) errors.dress = 'Tên mẫu váy quá dài.'
+
+  if (v.consent !== 'on') errors.consent = 'Vui lòng đồng ý để studio liên hệ xác nhận lịch.'
 
   return errors
 }

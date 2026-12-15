@@ -104,7 +104,7 @@ Concept chụp nêu trên phiếu: **Hàn Quốc, vintage, hiện đại**. Đ�
 | F2 | **Album theo concept và địa điểm** | Lọc album theo **concept** (Hàn Quốc / Vintage / Hiện đại) **và** theo **địa điểm** (Studio / Ngoại cảnh / Phim trường). Bấm ảnh mở lightbox xem lớn, chuyển ảnh được, đóng bằng Esc/nút X/vuốt trên mobile. |
 | F3 | **Danh mục váy cưới** | Lưới váy có ảnh, tên, phân loại (may / cho thuê). Xem chi tiết váy. Mỗi váy có nút "Tư vấn váy này" → mở form với dịch vụ đã chọn sẵn. Không hiển thị giá nếu chưa xác nhận. |
 | F4 | **Giới thiệu gói dịch vụ** | Mô tả các gói (chụp, váy, makeup, quay phim, trọn gói). **Giá chỉ hiện khi khách xác nhận**; trước đó hiện "Liên hệ để nhận báo giá". |
-| F5 | **Form tư vấn / đặt lịch** | Đủ 4 trường: **Họ tên**, **Số điện thoại**, **Ngày cưới**, **Dịch vụ quan tâm** (chọn từ 5 dịch vụ ở mục 3). Kiểm tra dữ liệu ở cả client và server (SĐT Việt Nam 10 số, ngày cưới không ở quá khứ). Có trạng thái đang gửi / thành công / lỗi. Thành công thì gợi ý nhắn Zalo để được phản hồi nhanh. |
+| F5 | **Form tư vấn / đặt lịch** | Đủ 4 trường: **Họ tên**, **Số điện thoại**, **Ngày cưới**, **Dịch vụ quan tâm** (chọn từ 5 dịch vụ ở mục 3), cộng ô bắt buộc **"Tôi đồng ý để Áo cưới Jolie liên hệ xác nhận lịch; thông tin được bảo mật."**. Kiểm tra dữ liệu ở cả client và server (SĐT Việt Nam 10 số, ngày cưới không ở quá khứ). Có trạng thái đang gửi / thành công / lỗi. Thành công thì gợi ý nhắn Zalo để được phản hồi nhanh. |
 | F6 | **Nút liên hệ nhanh** | 4 nút: **Gọi**, **Zalo**, **Messenger**, **Maps**. Trên mobile luôn hiện (nút nổi / thanh dưới), không che nội dung hay nút submit form. |
 | F7 | **Tối ưu mobile** | Thiết kế mobile-first. Không có cuộn ngang ở 360px. Vùng bấm ≥ 44×44px. Ảnh dùng `next/image`, có `sizes` hợp lý. |
 
@@ -164,7 +164,8 @@ Hai quy tắc bắt buộc:
 | Style | Áp dụng | Ghi chú |
 |---|---|---|
 | Nature Distilled | Màu, chuyển động chậm ease-out toàn site | Không dùng Terracotta, Warm Clay, grain |
-| Soft UI Evolution | Thẻ, form, chip, lưới váy cưới | Chỉ lấy bóng mềm + bo góc, không dùng bảng màu pastel. Thẻ váy nghiêng 3D theo con trỏ (TiltedCard, React Bits), mặt trước hiện tên váy, bấm để lật xem chi tiết + "Tư vấn váy này"; không nghiêng, lật tức thì khi reduced motion |
+| Soft UI Evolution | Thẻ, form, chip | Chỉ lấy bóng mềm + bo góc, không dùng bảng màu pastel |
+| Carousel ghim theo cuộn | 4 mẫu váy cưới | Các mẫu xếp một hàng; cuộn trong section thì kích hoạt mẫu kế tiếp. Mẫu đang chọn rộng và cao hơn, hiện loại (may đo/cho thuê), tên, mô tả, "Tư vấn váy này" đè lên ảnh; mẫu khác chỉ hiện ảnh. Thanh tiến độ + số thứ tự căn giữa. Bấm ảnh / số / phím ←→ cũng chuyển được; tắt hiệu ứng khi reduced motion |
 | Editorial Grid | **Chỉ album** | Collage bất đối xứng (lưới 24×24, 9 ảnh/trang, 2 ảnh lớn ở giữa, tiêu đề serif nghiêng ở cột trái, số khung hình góc dưới phải); trang sau lật đối xứng; quá 9 ảnh thì nút "Xem thêm". Mobile: lưới 2 cột, cứ 3 ảnh có 1 ảnh ngang. Tiêu đề căn giữa; một thanh lọc duy nhất 7 tab (Tất cả | Hàn Quốc, Vintage, Hiện đại | Studio, Ngoại cảnh, Phim trường), bật/tắt từng tab, kết hợp được 1 concept + 1 địa điểm; thanh dính (sticky) dưới header khi cuộn trong album. Lightbox khoá cuộn trang. Váy cưới **không** dùng |
 | Hero-Centric | **Chỉ hero** | Ảnh cưới lớn, tên thương hiệu, CTA "Đặt lịch tư vấn". Không glow/pulse CTA |
 | Carousel ghim theo cuộn | 5 dịch vụ | Đúng thứ tự mục 3. Thẻ giữa lớn, 2 thẻ mỗi bên thu nhỏ xếp sau. Cuộn trong section thì thẻ trượt phải → trái và kích hoạt dịch vụ kế tiếp; nội dung dịch vụ đang chọn hiện dưới carousel. Bấm thẻ / chấm / mũi tên cũng chuyển được; tắt hiệu ứng khi reduced motion |
@@ -236,3 +237,8 @@ Khi có câu trả lời: cập nhật bảng mục 2/5/7, đổi trạng thái 
 | 14/12/2026 | Album (F2): làm lại lưới thành collage theo ảnh mẫu khách gửi (9 ảnh/trang, nút "Xem thêm" khi nhiều ảnh); tiêu đề và 2 thanh lọc căn giữa, cùng một hàng; bỏ đoạn dẫn. Lightbox khoá cuộn trang khi mở (áp dụng cho mọi album/bộ sưu tập ảnh về sau) | Dev |
 | 14/12/2026 | Album (F2): gộp 2 thanh lọc thành 1 thanh 6 tab (bỏ tab "Tất cả": bấm lại tab đang chọn để bỏ lọc), vẫn lọc kép concept × địa điểm; thanh dính dưới header trong phạm vi section album | Dev |
 | 14/12/2026 | Album (F2): thêm lại tab "Tất cả" ở đầu thanh lọc (bỏ cả 2 bộ lọc) | Dev |
+| 15/12/2026 | Dịch vụ (F4): carousel xếp vòng, thẻ nào đang chọn cũng có đủ 2 thẻ mỗi bên; màn rộng (≥1024px, ≥1600px) trải thẻ rộng hơn để bỏ khoảng trống thừa hai bên | Dev |
+| 15/12/2026 | Dịch vụ (F4): thẻ desktop rộng hơn (khung ảnh ngang 4:3) để carousel phủ bề ngang. Váy cưới (F3): thay lưới TiltedCard bằng carousel ghim theo cuộn theo ảnh mẫu khách gửi (mẫu đang chọn to hơn, chữ đè lên ảnh); cập nhật mục 5.2 | Dev |
+| 15/12/2026 | Hero (F1): tiêu đề "Lưu giữ yêu thương" dùng hiệu ứng EchoText (React Bits, chuyển sang TS, không thêm thư viện; màu vọng taupe, tắt khi reduced motion) theo yêu cầu; chiều cao hero trên desktop chặn tối đa 52rem để màn lớn không bị kéo cao | Dev |
+| 15/12/2026 | Header mobile (F7): menu mở ra phủ toàn màn hình dưới thanh header, khoá cuộn trang bằng `lockScroll()` khi đang mở | Dev |
+| 15/12/2026 | Form (F5): thêm ô đồng ý được liên hệ (bắt buộc, kiểm tra ở client và server) theo yêu cầu | Dev |

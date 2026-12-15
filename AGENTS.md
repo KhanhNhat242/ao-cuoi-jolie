@@ -57,7 +57,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Mobile-first. Kiểm tra ở **360px, 768px, 1024px, 1366px, 1920px, 2560px**. Không có cuộn ngang.
 - **Không để chữ mồ côi** (dòng cuối chỉ có 1 từ) ở mọi đoạn văn và tiêu đề, trên mọi kích thước màn hình: bọc chuỗi bằng `noOrphan()` (`lib/typography.ts`), CSS đã bật `text-wrap: pretty / balance`. Nhãn ngắn, nút bấm dùng `whitespace-nowrap`.
 - **Không có khoảng trống thừa trên màn hình lớn**: dùng `.container-page` (max 96rem). Root font-size tự phóng to ở ≥1800px, ≥2200px, ≥2800px nên spacing/typography phải dùng rem (class Tailwind), không dùng px cứng cho bố cục.
-- Hero vừa khít 1 màn hình (`h-svh`), nút CTA chính thấy được ngay trên màn đầu.
+- Hero vừa khít 1 màn hình (`h-svh`), riêng desktop chặn tối đa `52rem` để màn lớn không bị kéo cao; nút CTA chính thấy được ngay trên màn đầu.
 - Spacing chuẩn: padding dọc section 64–80px (mobile) / 104–128px (desktop); tiêu đề → nội dung 28–36px / 44–52px; gap lưới 16–20px / 28–32px; bo góc thẻ 12–16px, viền 1px `--color-line`. Nền xen kẽ `ivory` / `cream`, footer `brown-deep` (token, xem REQUIREMENTS.md mục 5.1).
 - Font: Cormorant Garamond (tiêu đề) + Be Vietnam Pro (thân bài), luôn nạp subset `vietnamese`.
 - Cụm nút liên hệ nổi (`QuickContact`) không được che form/CTA: gắn `data-avoid-fab` (hoặc `data-avoid-fab="mobile"`) lên vùng cần né.
@@ -65,7 +65,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Mục tiêu chuyển đổi là **đặt lịch / nhận tư vấn**: mỗi trang có ít nhất một CTA dẫn tới form, và nút liên hệ nhanh (Gọi/Zalo/Messenger/Maps) luôn với tới được trên mobile.
 - Phong cách: theo REQUIREMENTS.md mục 5.1 (bảng màu) và 5.2 (style theo vùng), là đề xuất demo, chưa phải nhận diện chính thức.
 - Tương phản: `taupe` chỉ để trang trí; `muted` không đặt trên nền `beige`; phần tử nền `beige` dùng chữ `ink`; viền ô nhập `brown` 1px.
-- Style theo vùng: Editorial Grid chỉ cho album; Hero-Centric chỉ cho hero (không glow/pulse CTA); carousel ghim theo cuộn cho 5 dịch vụ (REQUIREMENTS.md mục 5.2); thẻ/form/chip theo Soft UI (bóng `shadow-soft`, bo góc token). Lưới váy là lưới thẻ đều.
+- Style theo vùng: Editorial Grid chỉ cho album; Hero-Centric chỉ cho hero (không glow/pulse CTA); carousel ghim theo cuộn cho 5 dịch vụ (REQUIREMENTS.md mục 5.2); thẻ/form/chip theo Soft UI (bóng `shadow-soft`, bo góc token). Váy cưới là carousel ghim theo cuộn (mẫu đang chọn to hơn, chữ đè lên ảnh).
 - Tránh dấu hiệu "AI slop": không eyebrow lặp lại tiêu đề; không số thứ tự 01/02… khi không có trình tự thật; không lưới thẻ icon + tiêu đề + đoạn văn đều nhau (dùng danh sách kẻ mảnh hoặc ảnh); không hoạ tiết trang trí vô nghĩa (chữ chìm khổng lồ, huy hiệu xoay, nhành lá trôi, ảnh nghiêng, viền vòm lệch); chữ in hoa chỉ cho logo và tiêu đề lớn nét mảnh kiểu tạp chí ở hero và giới thiệu (nhãn nhỏ dùng chữ thường). Các section khác dùng `SectionHeading` (`split` hoặc `left`; riêng album dùng `center`, tiêu đề + thanh lọc căn giữa). Hero và giới thiệu dựng theo bố cục trang tạp chí: ảnh xếp lớp, đường kẻ mảnh, tiêu đề gối lên ảnh.
 - Lightbox / modal xem ảnh lớn: **khoá cuộn trang** khi đang mở (dùng `lockScroll()` trong `lib/scroll-lock.ts`, chạy cả iOS), trả đúng vị trí cuộn khi đóng.
 - Micro-interaction: 200–300ms cho trạng thái nút/chip, chuyển động ảnh chậm (ease `--ease-soft`), dùng `lib/motion.ts` (`shake`, `glow`) cho phản hồi form.

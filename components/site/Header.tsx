@@ -1,13 +1,15 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { BOOKING_ANCHOR, NAV_ITEMS, siteConfig } from '@/lib/site-config'
+import { lockScroll } from '@/lib/scroll-lock'
 import { Logo } from './Logo'
 import { CloseIcon, MenuIcon, PhoneIcon } from '@/components/ui/icons'
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const releaseRef = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -16,17 +18,35 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Menu mobile mở: khoá cuộn trang (chạy cả iOS), Esc để đóng, tự đóng khi chuyển lên desktop.
   useEffect(() => {
     if (!open) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const release = lockScroll()
+    releaseRef.current = release
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const onDesktop = () => desktop.matches && setOpen(false)
     window.addEventListener('keydown', onKey)
+    desktop.addEventListener('change', onDesktop)
     return () => {
-      document.body.style.overflow = prev
+      release()
+      releaseRef.current = null
       window.removeEventListener('keydown', onKey)
+      desktop.removeEventListener('change', onDesktop)
     }
   }, [open])
+
+  /** Link trong menu: mở khoá cuộn trước (trả đúng vị trí cũ), rồi mới cuộn tới mục được chọn. */
+  const navigate = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    const target = document.querySelector(href)
+    if (!target) return setOpen(false)
+    e.preventDefault()
+    releaseRef.current?.()
+    setOpen(false)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+    history.pushState(null, '', href)
+  }
 
   return (
     <header
@@ -78,11 +98,14 @@ export function Header() {
         </div>
       </div>
 
-      {/* Menu mobile */}
+      {/* Menu mobile: phủ toàn bộ phần màn hình dưới thanh header; nội dung dài thì cuộn bên trong menu */}
       <div
         id="mobile-menu"
-        className={`overflow-hidden transition-[max-height,opacity] duration-500 lg:hidden ${
-          open ? 'max-h-[80svh] opacity-100' : 'pointer-events-none max-h-0 opacity-0'
+        inert={!open}
+        className={`overflow-y-auto overscroll-contain bg-ivory transition-[max-height,opacity] duration-500 ease-(--ease-soft) motion-reduce:transition-none lg:hidden ${
+          open
+            ? 'h-[calc(100svh-var(--header-h))] max-h-[calc(100svh-var(--header-h))] opacity-100'
+            : 'pointer-events-none max-h-0 opacity-0'
         }`}
       >
         <nav aria-label="Điều hướng di động" className="container-page pt-2 pb-8">
@@ -91,7 +114,7 @@ export function Header() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => navigate(e, item.href)}
                   className="flex min-h-13 items-center justify-between font-serif text-2xl text-ink"
                 >
                   {item.label}
@@ -102,7 +125,11 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <a href={`#${BOOKING_ANCHOR}`} onClick={() => setOpen(false)} className="btn btn-primary mt-6 w-full">
+          <a
+            href={`#${BOOKING_ANCHOR}`}
+            onClick={(e) => navigate(e, `#${BOOKING_ANCHOR}`)}
+            className="btn btn-primary mt-6 w-full"
+          >
             Đặt lịch tư vấn
           </a>
           <a href={siteConfig.phoneHref} className="btn btn-ghost mt-3 w-full">

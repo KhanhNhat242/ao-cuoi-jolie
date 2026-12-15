@@ -15,6 +15,7 @@ import {
 import { SERVICES, siteConfig } from '@/lib/site-config'
 import { CheckIcon, CloseIcon, ZaloIcon } from '@/components/ui/icons'
 import { glow, shake } from '@/lib/motion'
+import { noOrphan } from '@/lib/typography'
 
 const initialState: BookingState = { status: 'idle' }
 const noopSubscribe = () => () => {}
@@ -222,6 +223,34 @@ export function BookingForm() {
         ) : null}
       </div>
 
+      {/* Đồng ý được liên hệ — bắt buộc, kiểm tra cả client và server */}
+      <div className="sm:col-span-2">
+        <label htmlFor="booking-consent" className="flex min-h-11 cursor-pointer items-start gap-3">
+          <span className="relative mt-0.5 flex size-6 shrink-0">
+            <input
+              id="booking-consent"
+              name="consent"
+              type="checkbox"
+              value="on"
+              checked={values.consent === 'on'}
+              onChange={(e) => set('consent')(e.target.checked ? 'on' : '')}
+              className="peer size-6 cursor-pointer appearance-none rounded-md border border-brown bg-ivory transition-colors duration-200 checked:border-brown-deep checked:bg-brown-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brown aria-invalid:border-danger"
+              {...a11y('consent')}
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 flex items-center justify-center text-ivory opacity-0 transition-opacity duration-200 peer-checked:opacity-100"
+            >
+              <CheckIcon size={15} />
+            </span>
+          </span>
+          <span className="pt-0.5 text-[0.9rem] leading-relaxed text-ink">
+            {noOrphan(`Tôi đồng ý để ${siteConfig.name} liên hệ xác nhận lịch; thông tin được bảo mật.`)}
+          </span>
+        </label>
+        {renderError('consent')}
+      </div>
+
       {state.status === 'error' && state !== dismissed && state.message ? (
         <p className="fade-in text-sm text-danger sm:col-span-2" role="alert">
           {state.message}
@@ -242,9 +271,6 @@ export function BookingForm() {
             'Gửi yêu cầu tư vấn'
           )}
         </button>
-        <p className="mt-3 text-center text-[0.78rem] leading-relaxed text-muted">
-          Thông tin chỉ dùng để Jolie liên hệ tư vấn cho&nbsp;bạn.
-        </p>
       </div>
     </form>
   )

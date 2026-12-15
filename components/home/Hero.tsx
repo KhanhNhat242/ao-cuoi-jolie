@@ -5,6 +5,29 @@ import { BOOKING_ANCHOR } from '@/lib/site-config'
 import { noOrphan } from '@/lib/typography'
 import { heroDelay } from '@/lib/reveal'
 import { ArrowRightIcon } from '@/components/ui/icons'
+import EchoText, { type EchoTextProps } from '@/components/ui/EchoText'
+
+/**
+ * Cấu hình EchoText theo yêu cầu; riêng màu và font theo token của dự án
+ * (tint taupe thay #7dd3fc, giữ font nét mảnh của tiêu đề thay vì 800).
+ */
+const ECHO = {
+  echoes: 12,
+  lag: 0.24,
+  offset: 36,
+  direction: 'right',
+  fade: 0.72,
+  blur: 3,
+  tint: 'var(--color-taupe)',
+  echoStyle: 'solid',
+  echoScale: 1,
+  mode: 'both',
+  trail: 'pointer',
+  clickBurst: true,
+  cursorRadius: 320,
+  duration: 900,
+  ease: 'ease-out',
+} satisfies Omit<EchoTextProps, 'text'>
 
 const lead =
   'Áo cưới Jolie lo trọn chụp ảnh cưới, váy cưới, makeup cô dâu và quay phim, chăm chút từng chi tiết cho ngày vui của hai bạn tại Bảo Lộc.'
@@ -24,7 +47,8 @@ export function Hero() {
     <section
       id="trang-chu"
       aria-labelledby="hero-title"
-      className="relative isolate flex h-svh min-h-[40rem] flex-col overflow-hidden bg-ivory pt-(--header-h) lg:min-h-[44rem]"
+      // Desktop lớn: không kéo cao theo màn hình mãi, chặn ở 52rem (rem tự phóng theo các mốc ≥1800/2200/2800px).
+      className="relative isolate flex h-svh min-h-[40rem] flex-col overflow-hidden bg-ivory pt-(--header-h) lg:h-[min(100svh,52rem)] lg:min-h-[44rem]"
     >
       <div className="container-page grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-6 pt-5 md:gap-8 md:pt-8 lg:grid-cols-2 lg:grid-rows-1 lg:gap-x-3 lg:pt-0">
         {/* ---------------- Trang trái ---------------- */}
@@ -52,11 +76,16 @@ export function Hero() {
           <div className="relative z-10">
             <h1
               id="hero-title"
-              className="hero-rise font-serif text-[clamp(2.6rem,12.5vw,4.25rem)] leading-[1.12] font-light tracking-[0.01em] text-ink uppercase md:text-[5rem] lg:text-[min(13.5cqw,11.5vh)]"
+              className="hero-rise font-serif text-[clamp(2.6rem,12.5vw,4.25rem)] leading-[1.12] font-light tracking-[0.01em] text-ink uppercase md:text-[5rem] lg:text-[min(13.5cqw,11.5vh,6rem)]"
               style={heroDelay(200)}
             >
-              <span className="block">Lưu giữ</span>
-              <span className="block">yêu thương</span>
+              {/* Hiệu ứng EchoText (React Bits): bản sao mờ trôi theo con trỏ; cỡ/độ đậm chữ lấy từ h1. */}
+              <span className="block">
+                <EchoText text="Lưu giữ" {...ECHO} />
+              </span>
+              <span className="block">
+                <EchoText text="yêu thương" {...ECHO} />
+              </span>
             </h1>
             <span
               aria-hidden

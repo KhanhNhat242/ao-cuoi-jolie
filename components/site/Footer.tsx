@@ -11,8 +11,9 @@ export function Footer() {
   return (
     <footer className="bg-brown-deep pt-11 pb-11 text-ivory md:pb-14 lg:pt-14">
       <div className="container-page">
-        <div className="grid gap-10 border-b border-ivory/15 pb-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
+        {/* Mobile: giới thiệu và liên hệ chiếm cả hàng; "Khám phá" + "Dịch vụ" chung một hàng, 2 cột bằng nhau */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-ivory/15 pb-10 md:gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="col-span-2 md:col-span-1 lg:col-span-5">
             <Logo tone="light" className="items-start!" />
             <p className="mt-5 max-w-[26rem] text-[0.9rem] leading-relaxed text-ivory/70">{noOrphan(about)}</p>
             <div className="mt-6 flex gap-2.5">
@@ -57,7 +58,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-2 md:col-span-1 lg:col-span-3">
             <p className="font-serif text-[1.15rem] text-beige">Liên hệ</p>
             <ul className="mt-4 space-y-2.5 text-[0.9rem] text-ivory/75">
               <li>

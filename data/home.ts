@@ -82,8 +82,9 @@ export const services: ServiceCard[] = [
     title: 'May và thuê váy cưới',
     tagline: 'May đo · Cho thuê',
     text: 'Nhiều mẫu váy ren, lụa, xoè công chúa để thuê, hoặc may đo theo vóc dáng và mong muốn của cô dâu.',
-    photo: portrait('/images/services/vay-cuoi.jpg', 'Cận cảnh thân váy cưới ren cúp ngực và chân váy lụa'),
-    objectPosition: '50% 35%',
+    photo: portrait('/images/services/vay-cuoi-ren-kn011.jpg', 'Cô dâu mỉm cười trong váy cưới ren cúp ngực và voan ren dài'),
+    // Giữ trọn gương mặt và thân váy ren; cắt bớt chân váy (và mã KN011 in ở góc dưới ảnh gốc).
+    objectPosition: '50% 28%',
   },
   {
     id: 'makeup-co-dau',

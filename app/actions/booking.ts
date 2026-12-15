@@ -15,6 +15,7 @@ export async function submitBooking(_prev: BookingState, formData: FormData): Pr
     weddingDate: str(formData.get('weddingDate')),
     service: str(formData.get('service')),
     dress: str(formData.get('dress')),
+    consent: str(formData.get('consent')),
   }
 
   const errors = validateBooking(values, todayInVietnam())
