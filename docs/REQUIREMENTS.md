@@ -242,3 +242,4 @@ Khi có câu trả lời: cập nhật bảng mục 2/5/7, đổi trạng thái 
 | 15/12/2026 | Hero (F1): tiêu đề "Lưu giữ yêu thương" dùng hiệu ứng EchoText (React Bits, chuyển sang TS, không thêm thư viện; màu vọng taupe, tắt khi reduced motion) theo yêu cầu; chiều cao hero trên desktop chặn tối đa 52rem để màn lớn không bị kéo cao | Dev |
 | 15/12/2026 | Header mobile (F7): menu mở ra phủ toàn màn hình dưới thanh header, khoá cuộn trang bằng `lockScroll()` khi đang mở | Dev |
 | 15/12/2026 | Form (F5): thêm ô đồng ý được liên hệ (bắt buộc, kiểm tra ở client và server) theo yêu cầu | Dev |
+| 15/12/2026 | Header và mục "Khám phá" ở footer (F1): xếp lại menu theo đúng thứ tự section: Trang chủ, Dịch vụ, Album, Váy cưới, Liên hệ | Dev |

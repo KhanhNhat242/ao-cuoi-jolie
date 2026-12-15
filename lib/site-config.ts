@@ -57,12 +57,12 @@ export const siteConfig = {
   mapsEmbedSrc: 'https://maps.google.com/maps?q=11.5432264,107.8026496&z=16&hl=vi&output=embed',
 } as const
 
-/** Menu một trang (landing) — anchor tới từng section. */
+/** Menu một trang (landing), anchor tới từng section. Thứ tự khớp với thứ tự section trong app/page.tsx. Dùng cho header và mục "Khám phá" ở footer. */
 export const NAV_ITEMS = [
   { href: '#trang-chu', label: 'Trang chủ' },
+  { href: '#dich-vu', label: 'Dịch vụ' },
   { href: '#album', label: 'Album' },
   { href: '#vay-cuoi', label: 'Váy cưới' },
-  { href: '#dich-vu', label: 'Dịch vụ' },
   { href: '#lien-he', label: 'Liên hệ' },
 ] as const
 
