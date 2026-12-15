@@ -125,7 +125,7 @@ Theo yêu cầu dev lead, demo gồm tất cả section trên **một trang `/`*
 | `#lien-he` | 7. Liên hệ & bản đồ | F6 |
 | footer | 8. Footer | — |
 
-Nút "Xem thêm" (mỗi lần thêm 9 ảnh) mở rộng ngay trong trang thay vì sang `/album`. Nếu sau này tách trang con (`/album`, `/vay-cuoi`, `/dich-vu`, `/lien-he`), cập nhật bảng này trước.
+Nút "Xem thêm" mở lightbox xem ảnh lớn, bắt đầu từ ảnh thứ 10 (ảnh đầu tiên chưa hiện trong lưới), thay vì sang `/album`. Nếu sau này tách trang con (`/album`, `/vay-cuoi`, `/dich-vu`, `/lien-he`), cập nhật bảng này trước.
 Header/footer và nút liên hệ nhanh (F6) dùng chung.
 
 ---
@@ -166,7 +166,7 @@ Hai quy tắc bắt buộc:
 | Nature Distilled | Màu, chuyển động chậm ease-out toàn site | Không dùng Terracotta, Warm Clay, grain |
 | Soft UI Evolution | Thẻ, form, chip | Chỉ lấy bóng mềm + bo góc, không dùng bảng màu pastel |
 | Carousel ghim theo cuộn | 4 mẫu váy cưới | Các mẫu xếp một hàng; cuộn trong section thì kích hoạt mẫu kế tiếp. Mẫu đang chọn rộng và cao hơn, hiện loại (may đo/cho thuê), tên, mô tả, "Tư vấn váy này" đè lên ảnh; mẫu khác chỉ hiện ảnh. Thanh tiến độ + số thứ tự căn giữa. Bấm ảnh / số / phím ←→ cũng chuyển được; tắt hiệu ứng khi reduced motion |
-| Editorial Grid | **Chỉ album** | Collage bất đối xứng (lưới 24×24, 9 ảnh/trang, 2 ảnh lớn ở giữa, tiêu đề serif nghiêng ở cột trái, số khung hình góc dưới phải); trang sau lật đối xứng; quá 9 ảnh thì nút "Xem thêm". Mobile: lưới 2 cột, cứ 3 ảnh có 1 ảnh ngang. Tiêu đề căn giữa; một thanh lọc duy nhất 7 tab (Tất cả | Hàn Quốc, Vintage, Hiện đại | Studio, Ngoại cảnh, Phim trường), bật/tắt từng tab, kết hợp được 1 concept + 1 địa điểm; thanh dính (sticky) dưới header khi cuộn trong album. Lightbox khoá cuộn trang. Váy cưới **không** dùng |
+| Editorial Grid | **Chỉ album** | Collage bất đối xứng (lưới 24×24, tối đa 9 ảnh, 2 ảnh lớn ở giữa, tiêu đề serif nghiêng ở cột trái, số khung hình góc dưới phải); quá 9 ảnh thì nút "Xem thêm" mở lightbox từ ảnh kế tiếp, lưới không dài thêm. Mobile: lưới 2 cột, cứ 3 ảnh có 1 ảnh ngang. Tiêu đề căn giữa; một thanh lọc duy nhất 7 tab (Tất cả | Hàn Quốc, Vintage, Hiện đại | Studio, Ngoại cảnh, Phim trường), bật/tắt từng tab, kết hợp được 1 concept + 1 địa điểm; thanh dính (sticky) dưới header khi cuộn trong album. Lightbox khoá cuộn trang. Váy cưới **không** dùng |
 | Hero-Centric | **Chỉ hero** | Ảnh cưới lớn, tên thương hiệu, CTA "Đặt lịch tư vấn". Không glow/pulse CTA |
 | Carousel ghim theo cuộn | 5 dịch vụ | Đúng thứ tự mục 3. Thẻ giữa lớn, 2 thẻ mỗi bên thu nhỏ xếp sau. Cuộn trong section thì thẻ trượt phải → trái và kích hoạt dịch vụ kế tiếp; nội dung dịch vụ đang chọn hiện dưới carousel. Bấm thẻ / chấm / mũi tên cũng chuyển được; tắt hiệu ứng khi reduced motion |
 | Micro-interactions | Bộ lọc kép, lightbox (Esc/X/vuốt), "Tư vấn váy này" chọn sẵn form, trạng thái gửi/thành công/lỗi, thanh 4 nút | Thanh liên hệ không che nút gửi |
@@ -243,3 +243,4 @@ Khi có câu trả lời: cập nhật bảng mục 2/5/7, đổi trạng thái 
 | 15/12/2026 | Header mobile (F7): menu mở ra phủ toàn màn hình dưới thanh header, khoá cuộn trang bằng `lockScroll()` khi đang mở | Dev |
 | 15/12/2026 | Form (F5): thêm ô đồng ý được liên hệ (bắt buộc, kiểm tra ở client và server) theo yêu cầu | Dev |
 | 15/12/2026 | Header và mục "Khám phá" ở footer (F1): xếp lại menu theo đúng thứ tự section: Trang chủ, Dịch vụ, Album, Váy cưới, Liên hệ | Dev |
+| 15/12/2026 | Album (F2): nút "Xem thêm" mở lightbox xem ảnh lớn từ ảnh kế tiếp (thay cho mở rộng lưới thêm 9 ảnh và nút "Thu gọn album") theo yêu cầu; cập nhật mục 4.1 và 5.2 | Dev |

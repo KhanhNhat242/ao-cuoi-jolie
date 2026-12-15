@@ -8,7 +8,7 @@ import { lockScroll } from '@/lib/scroll-lock'
 import { ArrowLeftIcon, ArrowRightIcon, CloseIcon, ExpandIcon } from '@/components/ui/icons'
 
 const ALL = 'Tất cả'
-/** Một trang collage = 9 ảnh. Nhiều hơn thì hiện nút "Xem thêm". */
+/** Lưới hiện tối đa 9 ảnh. Nhiều hơn thì nút "Xem thêm" mở lightbox từ ảnh kế tiếp. */
 const PAGE_SIZE = 9
 
 type Props = { items: AlbumItem[] }
@@ -23,7 +23,7 @@ const ROW_RATIO = 0.65
 
 type Rect = { c: number; cs: number; r: number; rs: number }
 type Placed = Rect & { item: AlbumItem }
-type Page = { photos: Placed[]; title?: Rect; count?: Rect }
+type Page = { photos: Placed[]; title: Rect; count?: Rect }
 
 /** 9 ô ảnh của trang collage, theo bố cục bản thiết kế (cột trái có tiêu đề, 2 ảnh lớn ở giữa). */
 const SLOTS: Record<string, Rect> = {
@@ -43,7 +43,6 @@ const TITLE_RECT: Rect = { c: 1, cs: 5, r: 6, rs: 4 }
 const COUNT_RECT: Rect = { c: 19, cs: 6, r: 24, rs: 1 }
 
 const isWideSlot = (s: Rect) => s.cs > s.rs * ROW_RATIO
-const mirror = (s: Rect): Rect => ({ ...s, c: GRID + 2 - s.c - s.cs })
 
 /** Dời trang lên để không có hàng trống phía trên khi một số ô bị bỏ. */
 function trimTop(page: Page): Page {
@@ -53,19 +52,18 @@ function trimTop(page: Page): Page {
   const up = <T extends Rect>(r: T): T => ({ ...r, r: r.r - top + 1 })
   return {
     photos: page.photos.map(up),
-    title: page.title && up(page.title),
+    title: up(page.title),
     count: page.count && up(page.count),
   }
 }
 
-function layoutPage(photos: AlbumItem[], first: boolean, flip: boolean): Page {
+function layoutPage(photos: AlbumItem[]): Page {
   const queue = [...photos]
   // Ô ngang ưu tiên ảnh ngang, ô dọc ưu tiên ảnh dọc (nhìn trước 4 ảnh).
   const take = (wide: boolean) => {
     const j = queue.slice(0, 4).findIndex((p) => p.width > p.height === wide)
     return queue.splice(j >= 0 ? j : 0, 1)[0]
   }
-  const place = (s: Rect) => (flip ? mirror(s) : s)
 
   // Ít ảnh (≤ 4): tiêu đề bên trái, ảnh dọc xếp một hàng, căn giữa phần còn lại.
   if (photos.length <= 4) {
@@ -75,15 +73,15 @@ function layoutPage(photos: AlbumItem[], first: boolean, flip: boolean): Page {
     const rows = Math.round((span * 4) / 3 / ROW_RATIO)
     return {
       photos: photos.map((item, i) => ({ item, c: start + i * span, cs: span, r: 1, rs: rows })),
-      title: first ? { c: 1, cs: 6, r: 1, rs: rows } : undefined,
+      title: { c: 1, cs: 6, r: 1, rs: rows },
     }
   }
 
   const slots = PRIORITY.slice(0, photos.length).map((k) => SLOTS[k])
   return trimTop({
-    photos: slots.map((s) => ({ ...place(s), item: take(isWideSlot(s)) })),
-    title: first ? place(TITLE_RECT) : undefined,
-    count: first ? place(COUNT_RECT) : undefined,
+    photos: slots.map((s) => ({ ...s, item: take(isWideSlot(s)) })),
+    title: TITLE_RECT,
+    count: COUNT_RECT,
   })
 }
 
@@ -102,7 +100,6 @@ const getServerDesktop = () => true
 export function AlbumGallery({ items }: Props) {
   const [concept, setConcept] = useState<Concept | typeof ALL>(ALL)
   const [location, setLocation] = useState<Location | typeof ALL>(ALL)
-  const [pages, setPages] = useState(1)
   const [active, setActive] = useState<number | null>(null)
 
   const filtered = useMemo(
@@ -112,23 +109,15 @@ export function AlbumGallery({ items }: Props) {
       ),
     [items, concept, location],
   )
-  const visible = filtered.slice(0, pages * PAGE_SIZE)
+  const visible = useMemo(() => filtered.slice(0, PAGE_SIZE), [filtered])
   const hiddenCount = filtered.length - visible.length
   const desktop = useSyncExternalStore(subscribeDesktop, getDesktop, getServerDesktop)
 
-  const chunks = useMemo(() => {
-    const out: AlbumItem[][] = []
-    for (let i = 0; i < visible.length; i += PAGE_SIZE) out.push(visible.slice(i, i + PAGE_SIZE))
-    return out
-  }, [visible])
-  const layouts = useMemo(
-    () => (desktop ? chunks.map((c, i) => layoutPage(c, i === 0, i % 2 === 1)) : null),
-    [chunks, desktop],
-  )
-  // Thứ tự xem trong lightbox = thứ tự hiển thị.
+  const page = useMemo(() => (desktop ? layoutPage(visible) : null), [visible, desktop])
+  // Thứ tự xem trong lightbox = thứ tự hiển thị trong lưới, rồi tới các ảnh chưa hiện.
   const order = useMemo(
-    () => (layouts ? layouts.flatMap((p) => p.photos.map((x) => x.item)) : visible),
-    [layouts, visible],
+    () => [...(page ? page.photos.map((x) => x.item) : visible), ...filtered.slice(PAGE_SIZE)],
+    [page, visible, filtered],
   )
   const filterKey = `${concept}|${location}`
 
@@ -141,10 +130,9 @@ export function AlbumGallery({ items }: Props) {
 
   const barRef = useRef<HTMLDivElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
-  /** Đổi bộ lọc: về trang 1; nếu thanh lọc đang dính và lưới đã cuộn qua, đưa đầu lưới về ngay dưới thanh. */
+  /** Đổi bộ lọc: nếu thanh lọc đang dính và lưới đã cuộn qua, đưa đầu lưới về ngay dưới thanh. */
   const pick = (apply: () => void) => {
     apply()
-    setPages(1)
     const bar = barRef.current?.getBoundingClientRect()
     const grid = gridRef.current?.getBoundingClientRect()
     if (bar && grid && grid.top < bar.bottom) {
@@ -204,55 +192,49 @@ export function AlbumGallery({ items }: Props) {
             onClick={() => {
               setConcept(ALL)
               setLocation(ALL)
-              setPages(1)
             }}
           >
             Xem tất cả
           </button>
         </div>
-      ) : layouts ? (
+      ) : page ? (
         /* Desktop / tablet: collage */
         <div key={filterKey} className="@container mt-10 lg:mt-14">
-          {layouts.map((page, pi) => (
-            <ul
-              key={pi}
-              className="-m-(--h) grid [--g:0.75rem] [--h:calc(var(--g)/2)] not-first:mt-[calc(var(--g)*2)] lg:[--g:1rem] xl:[--g:1.25rem]"
-              style={{
-                gridTemplateColumns: `repeat(${GRID}, minmax(0, 1fr))`,
-                gridAutoRows: `calc((100cqw + var(--g)) / ${GRID} * ${ROW_RATIO})`,
-              }}
-            >
-              {page.title ? (
-                <li className="tile-in flex min-h-0 flex-col justify-end p-(--h)" style={rectStyle(page.title, 0)}>
-                  <p
-                    key={label}
-                    className="fade-in font-serif text-[1.6rem] leading-[1.05] text-ink italic lg:text-[2.2rem] xl:text-[2.6rem]"
-                  >
-                    {noOrphan(label)}
-                  </p>
-                  {!page.count ? <p className="mt-2 text-[0.85rem] text-brown">{countText}</p> : null}
-                </li>
-              ) : null}
-              {page.photos.map((p, i) => (
-                <li key={p.item.id} className="tile-in min-h-0 p-(--h)" style={rectStyle(p, i + 1)}>
-                  <PhotoTile
-                    item={p.item}
-                    wide={isWideSlot(p)}
-                    sizes={`${Math.ceil((p.cs / GRID) * 100)}vw`}
-                    onOpen={() => open(p.item)}
-                  />
-                </li>
-              ))}
-              {page.count ? (
-                <li
-                  className="tile-in flex min-h-0 items-end justify-end p-(--h)"
-                  style={rectStyle(page.count, page.photos.length + 1)}
-                >
-                  <p className="text-[0.85rem] whitespace-nowrap text-brown lg:text-[0.95rem]">{countText}</p>
-                </li>
-              ) : null}
-            </ul>
-          ))}
+          <ul
+            className="-m-(--h) grid [--g:0.75rem] [--h:calc(var(--g)/2)] lg:[--g:1rem] xl:[--g:1.25rem]"
+            style={{
+              gridTemplateColumns: `repeat(${GRID}, minmax(0, 1fr))`,
+              gridAutoRows: `calc((100cqw + var(--g)) / ${GRID} * ${ROW_RATIO})`,
+            }}
+          >
+            <li className="tile-in flex min-h-0 flex-col justify-end p-(--h)" style={rectStyle(page.title, 0)}>
+              <p
+                key={label}
+                className="fade-in font-serif text-[1.6rem] leading-[1.05] text-ink italic lg:text-[2.2rem] xl:text-[2.6rem]"
+              >
+                {noOrphan(label)}
+              </p>
+              {!page.count ? <p className="mt-2 text-[0.85rem] text-brown">{countText}</p> : null}
+            </li>
+            {page.photos.map((p, i) => (
+              <li key={p.item.id} className="tile-in min-h-0 p-(--h)" style={rectStyle(p, i + 1)}>
+                <PhotoTile
+                  item={p.item}
+                  wide={isWideSlot(p)}
+                  sizes={`${Math.ceil((p.cs / GRID) * 100)}vw`}
+                  onOpen={() => open(p.item)}
+                />
+              </li>
+            ))}
+            {page.count ? (
+              <li
+                className="tile-in flex min-h-0 items-end justify-end p-(--h)"
+                style={rectStyle(page.count, page.photos.length + 1)}
+              >
+                <p className="text-[0.85rem] whitespace-nowrap text-brown lg:text-[0.95rem]">{countText}</p>
+              </li>
+            ) : null}
+          </ul>
         </div>
       ) : (
         /* Mobile: lưới 2 cột, cứ 3 ảnh có 1 ảnh ngang tràn 2 cột — không lỗ ở mọi số lượng */
@@ -279,24 +261,16 @@ export function AlbumGallery({ items }: Props) {
       )}
       </div>
 
-      {hiddenCount > 0 || pages > 1 ? (
-        <div className="mt-10 flex flex-wrap justify-center gap-3 md:mt-12">
-          {hiddenCount > 0 ? (
-            <button type="button" className="btn btn-ghost" onClick={() => setPages((n) => n + 1)}>
-              Xem thêm ({hiddenCount} ảnh)
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="btn btn-ghost"
-              onClick={() => {
-                setPages(1)
-                document.getElementById('album')?.scrollIntoView({ block: 'start' })
-              }}
-            >
-              Thu gọn album
-            </button>
-          )}
+      {hiddenCount > 0 ? (
+        <div className="mt-10 flex justify-center md:mt-12">
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            className="btn btn-ghost"
+            onClick={() => setActive(visible.length)}
+          >
+            Xem thêm ({hiddenCount} ảnh)
+          </button>
         </div>
       ) : null}
 
